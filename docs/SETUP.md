@@ -27,10 +27,10 @@ python3 -m http.server 8080      # then open http://localhost:8080
 
 1. Go to https://supabase.com, choose **New project**, and pick region **Mumbai (ap-south-1)** so health data stays in India.
 2. Save the database password somewhere safe.
-3. Open **Project Settings → API** and copy two values:
+3. Open **Project Settings → API Keys** and copy two values:
    - **Project URL**, e.g. `https://abcd.supabase.co`
-   - **anon public** key. It's safe in the browser because RLS protects the data.
-   - Never put the **service_role** key in the website.
+   - **Publishable key** (`sb_publishable_…`). It's safe in the browser because RLS protects the data.
+   - Never put the **secret key** (`sb_secret_…`) or legacy **service_role** key in the website.
 
 > **Plan:** for 115 users the Free plan's limits are fine, but free projects pause after a week with no activity. Use **Pro** for the live clinic. It also adds daily backups.
 
@@ -41,8 +41,10 @@ Open **SQL Editor → New query**. Paste and **Run** each file in order:
 1. `supabase/migrations/001_schema.sql`: tables, booking rules, functions
 2. `supabase/migrations/002_rls.sql`: Row Level Security and permissions
 3. `supabase/migrations/003_seed.sql`: services and the Mon–Sat timetable
+4. `supabase/migrations/004_security.sql`: rate limits and extra checks
+5. Later, `005_require_admin_mfa.sql`: only after every staff member has set up 2-step login (see `docs/SECURITY.md`)
 
-All three can be re-run safely.
+001–004 can be re-run safely.
 
 **What the database enforces, whatever the app does:**
 
@@ -59,8 +61,8 @@ The test suite in `supabase/tests/` checks all of the above (41 checks). It was 
 
 Open **Authentication → URL Configuration**:
 
-- **Site URL:** your live address, e.g. `https://triveniwellness.in/app/`
-- **Redirect URLs:** add `https://triveniwellness.in/app/**` and `http://localhost:8080/app/**`
+- **Site URL:** your live address, e.g. `https://triveniwellness.com/app/`
+- **Redirect URLs:** add `https://triveniwellness.com/app/**` and `http://localhost:8080/app/**`
 
 Open **Authentication → Providers → Email**:
 
@@ -88,7 +90,7 @@ Edit `assets/js/config.js`:
 
 ```js
 SUPABASE_URL: 'https://abcd.supabase.co',
-SUPABASE_ANON_KEY: 'eyJhbGciOi...',
+SUPABASE_KEY: 'sb_publishable_...',   // publishable key, never the secret key
 ```
 
 The demo banner disappears and everything now uses the real database.
@@ -107,7 +109,7 @@ The demo banner disappears and everything now uses the real database.
 
 1. Push the `triveni` folder to a GitHub repo.
 2. On https://vercel.com: **Add New → Project → import the repo**. Framework: **Other**. No build command. Output directory: `./`.
-3. In **Settings → Domains**, add `triveniwellness.in`, then update your DNS as Vercel shows.
+3. In **Settings → Domains**, add `triveniwellness.com`, then update your DNS as Vercel shows.
 4. Every commit redeploys in about a minute.
 
 Netlify or Cloudflare Pages work the same way. It's a plain static site.
@@ -134,7 +136,7 @@ To switch on Razorpay checkout in **test mode**:
    ```bash
    supabase login
    supabase link --project-ref <your-project-ref>
-   supabase secrets set RAZORPAY_KEY_ID=rzp_test_xxx RAZORPAY_KEY_SECRET=xxx RAZORPAY_WEBHOOK_SECRET=choose-a-long-random-string
+   supabase secrets set RAZORPAY_KEY_ID=rzp_test_xxx RAZORPAY_KEY_SECRET=xxx RAZORPAY_WEBHOOK_SECRET=choose-a-long-random-string ALLOWED_ORIGINS=https://YOUR-DOMAIN,https://YOUR-PROJECT.vercel.app,http://localhost:8080
    supabase functions deploy razorpay-checkout
    supabase functions deploy razorpay-webhook --no-verify-jwt
    ```

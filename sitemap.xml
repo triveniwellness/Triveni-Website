@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://triveniwellness.in/</loc><priority>1.0</priority></url>
-  <url><loc>https://triveniwellness.in/app/</loc><priority>0.8</priority></url>
-  <url><loc>https://triveniwellness.in/legal/privacy.html</loc><priority>0.3</priority></url>
-  <url><loc>https://triveniwellness.in/legal/terms.html</loc><priority>0.3</priority></url>
-  <url><loc>https://triveniwellness.in/legal/disclaimer.html</loc><priority>0.3</priority></url>
+  <url><loc>https://triveniwellness.com/</loc></url>
+  <url><loc>https://triveniwellness.com/legal/privacy.html</loc></url>
+  <url><loc>https://triveniwellness.com/legal/terms.html</loc></url>
+  <url><loc>https://triveniwellness.com/legal/disclaimer.html</loc></url>
 </urlset>

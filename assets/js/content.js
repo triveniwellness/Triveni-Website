@@ -9,7 +9,7 @@ const FALLBACK = {
     city: "Pune, Maharashtra",
     address: "Pune, Maharashtra",
     hours: "Mon–Sat · 10 AM – 7 PM",
-    email: "hello@triveniwellness.in",
+    email: "hello@triveniwellness.com",
     map_link: "",
   },
   phones: {

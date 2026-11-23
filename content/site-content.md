@@ -17,11 +17,12 @@ city: Pune, Maharashtra
 address: Pune, Maharashtra
 map_link: https://maps.google.com/?q=Triveni+Wellness+Pune
 hours: Mon–Sat · 10 AM – 7 PM
-email: hello@triveniwellness.in
+email: hello@triveniwellness.com
 
 ## Phones
 
 <!-- The first number is used for "Call" buttons. whatsapp is used for "Chat with your care team". Digits only for whatsapp, with country code. -->
+
 phone_primary: +91 84217 92551
 phone_secondary: +91 95409 61965
 whatsapp: 918421792551
@@ -37,6 +38,7 @@ rating_label: average from our patients
 ## Launch offer
 
 <!-- Leave offer_ends empty to hide the offer bar and countdown. Format: 2026-12-31T23:59:59+05:30 -->
+
 offer_show: yes
 offer_text: Launch offer · Triveni Plus first month just ₹599
 offer_ends: 2026-12-31T23:59:59+05:30
@@ -44,6 +46,7 @@ offer_ends: 2026-12-31T23:59:59+05:30
 ## Prices
 
 <!-- Display prices only. The amounts actually charged live in supabase/functions/razorpay-create-order — change both together. -->
+
 monthly_was: ₹3,999
 monthly_price: ₹999
 monthly_first: ₹599
@@ -57,6 +60,7 @@ annual_per_day: ₹23
 ## Social links
 
 <!-- Leave a link empty to hide that icon. -->
+
 instagram:
 youtube:
 facebook:
@@ -65,6 +69,7 @@ linkedin:
 ## App store links
 
 <!-- Leave empty until the store listings exist. The app also installs straight from the browser. -->
+
 app_store:
 play_store:
 
@@ -89,6 +94,7 @@ video_link:
 ## Transformations
 
 <!-- Publish real stories only with the client's written consent. image can be mind, body or aesthetic. -->
+
 - name: Priya Deshmukh
   age: 38
   title: Lost 18 kg and kept it off
@@ -132,7 +138,8 @@ video_link:
 ## Legal
 
 <!-- Shown on the Privacy, Terms and Disclaimer pages. -->
+
 legal_entity: Triveni Wellness
 grievance_officer: Grievance Officer, Triveni Wellness
-grievance_email: hello@triveniwellness.in
+grievance_email: hello@triveniwellness.com
 last_updated: 20 November 2026
