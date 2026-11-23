@@ -1,0 +1,18 @@
+# Cloudflare Pages security headers (same rules as vercel.json)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://esm.sh https://checkout.razorpay.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://cloudflareinsights.com https://svordrorwjphzzqxqhbl.supabase.co wss://svordrorwjphzzqxqhbl.supabase.co https://esm.sh https://api.razorpay.com https://lumberjack.razorpay.com; frame-src https://api.razorpay.com https://checkout.razorpay.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com")
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/content/*
+  Cache-Control: no-cache
+/assets/js/*
+  Cache-Control: no-cache
+/app/sw.js
+  Cache-Control: no-cache
