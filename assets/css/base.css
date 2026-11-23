@@ -1,0 +1,97 @@
+/* Triveni Wellness — shared design system */
+:root{
+  --bg:#fbf5ec; --bg-2:#f3e8d7; --bg-3:#efe4d2; --paper:#fff;
+  --ink:#3a3226; --ink-2:#5a5040; --muted:#8a7b60; --faint:#a89a80;
+  --olive:#5f6644; --olive-dk:#3f4430; --olive-lt:#aeb09a;
+  --gold:#b8915a; --gold-lt:#f3cf94; --amber:#e8a35a;
+  --line:rgba(184,145,90,.22); --line-2:rgba(184,145,90,.38);
+  --err:#b04a3a; --ok:#5f6644;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --r-sm:10px; --r:16px; --r-lg:24px; --pill:999px;
+  --shadow:0 14px 34px rgba(120,90,40,.12); --shadow-lg:0 30px 80px rgba(60,45,25,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{max-width:100%;display:block}
+a{color:var(--olive)} a:hover{color:var(--gold)}
+button{font-family:var(--sans);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:600;letter-spacing:.2px;margin:0;line-height:1.1}
+em.gold{color:var(--gold);font-style:italic}
+p{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.eyebrow{font:500 11px var(--sans);letter-spacing:2.5px;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)} .small{font-size:13px} .center{text-align:center}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:var(--pill);padding:13px 24px;font:500 15px var(--sans);text-decoration:none;transition:background .15s,color .15s,transform .1s,border-color .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--olive);color:var(--bg)} .btn-primary:hover{background:var(--olive-dk);color:var(--bg)}
+.btn-gold{background:var(--gold);color:#fff} .btn-gold:hover{background:#a37d48;color:#fff}
+.btn-outline{background:transparent;color:var(--olive);border-color:var(--line-2)} .btn-outline:hover{background:var(--bg-2);color:var(--olive)}
+.btn-ghost{background:transparent;color:var(--olive);border:none;padding:8px 4px}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-block{width:100%}
+.btn-sm{padding:8px 16px;font-size:13px}
+.btn[disabled],.btn.is-disabled{background:var(--olive-lt);color:var(--bg);cursor:not-allowed}
+.btn-danger{background:transparent;color:var(--err);border-color:rgba(176,74,58,.4)}
+
+/* Chips */
+.chip{border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:var(--pill);padding:8px 14px;font:400 13px var(--sans);transition:all .15s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--olive);color:var(--bg);border-color:var(--olive)}
+.chip.off{background:#f4eee4;color:#b5aa96;border-color:transparent;text-decoration:line-through;cursor:not-allowed}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card-soft{background:var(--bg-2);border-radius:var(--r);padding:18px}
+.tag{display:inline-block;font:500 10px var(--sans);letter-spacing:1.5px;padding:4px 9px;border-radius:var(--pill);background:var(--bg-2);color:var(--muted);text-transform:uppercase}
+.tag-ok{background:#e7ead9;color:var(--olive)} .tag-warn{background:#f7e7cf;color:#9a6a2c} .tag-err{background:#f4dcd6;color:var(--err)}
+
+/* Forms */
+.field{display:flex;flex-direction:column;gap:6px;font:500 13px var(--sans);color:var(--ink-2)}
+.field input,.field textarea,.field select{font:400 15px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;width:100%}
+.field textarea{resize:vertical;min-height:84px}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--err)}
+.field .err{color:var(--err);font:400 12px var(--sans);min-height:0}
+.field .hint{color:var(--muted);font:400 12px var(--sans)}
+.pw-wrap{position:relative} .pw-wrap input{padding-right:64px}
+.pw-wrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;color:var(--olive);font:500 13px var(--sans)}
+.check{display:flex;gap:10px;align-items:flex-start;background:none;border:none;padding:0;text-align:left;font:400 13px var(--sans);color:var(--ink-2)}
+.check .box{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-2);display:grid;place-items:center;color:#fff;font-size:13px;background:#fff}
+.check.on .box{background:var(--olive);border-color:var(--olive)}
+.check.invalid .box{border-color:var(--err)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--pill);font:400 14px var(--sans);box-shadow:var(--shadow);z-index:1000;max-width:calc(100vw - 32px);text-align:center;animation:fadeUp .25s ease}
+.toast.err{background:var(--err)}
+
+/* Sheet / modal */
+.overlay{position:fixed;inset:0;background:rgba(40,32,22,.45);z-index:900;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:14px 22px 28px;animation:sheetUp .28s ease;max-height:92vh;overflow:auto}
+.sheet .grab{width:42px;height:4px;border-radius:4px;background:var(--line-2);margin:0 auto 14px}
+@media (min-width:700px){.overlay{align-items:center}.sheet{border-radius:24px}}
+
+.spinner{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--olive);animation:spin .8s linear infinite;margin:0 auto}
+.divider{display:flex;align-items:center;gap:12px;color:var(--faint);font-size:12px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line-2)}
+
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo svg{flex:none}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font:600 22px var(--serif);letter-spacing:2.5px;color:#5a5136}
+.logo .wm span{font:400 8px var(--sans);letter-spacing:4.5px;color:var(--muted);margin-top:3px}
+
+.check-list{display:flex;flex-direction:column;gap:8px}
+.check-list div{display:flex;gap:10px;font-size:14px;color:var(--ink-2)}
+.check-list div::before{content:"✓";color:var(--gold);font-weight:500}
+
+.demo-banner{background:#f7e7cf;color:#7a5524;font:400 12px var(--sans);text-align:center;padding:6px 12px}
+.demo-banner b{font-weight:500}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
