@@ -126,8 +126,10 @@ async function render() {
         ${name !== "book" ? `<a class="btn btn-primary btn-sm" href="#/book" data-book>Book</a>` : ""}</div></header>`
         : ""
     }
-    <main class="scroll" id="view">${view.html}</main>
-    ${chrome ? `<nav class="tabs" aria-label="App">${TABS.map(([k, l, g]) => `<a href="#/${k}" class="${k === "book" ? "c" : ""} ${tab === k ? "on" : ""}" ${tab === k ? 'aria-current="page"' : ""}><span class="g">${g}</span>${l}</a>`).join("")}</nav>` : ""}`;
+    <main class="scroll" id="view" data-screen="${name}">${view.html}</main>
+    ${chrome ? `<nav class="tabs" aria-label="App"><div class="navbrand">${logoHTML("#/home")}</div>${TABS.map(([k, l, g]) => `<a href="#/${k}" class="${k === "book" ? "c" : ""} ${tab === k ? "on" : ""}" ${tab === k ? 'aria-current="page"' : ""}><span class="g">${g}</span>${l}</a>`).join("")}</nav>` : ""}`;
+  shell.classList.toggle("bare", !chrome);
+  shell.classList.toggle("is-home", isHome);
   shell.querySelector("[data-back]")?.addEventListener("click", ctx.back);
   shell
     .querySelector("[data-reload]")
