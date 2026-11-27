@@ -135,4 +135,4 @@ video_link:
 legal_entity: Triveni Wellness
 grievance_officer: Grievance Officer, Triveni Wellness
 grievance_email: hello@triveniwellness.com
-last_updated: 24 November 2026
+last_updated: 27 November 2026
