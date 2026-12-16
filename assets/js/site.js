@@ -36,8 +36,10 @@ $('agrid').innerHTML = ARTICLES.slice(0, 4).map((a, i) => `<a class="art" href="
 // Stories from site-content.md
 $('tgrid').innerHTML = (C.transformations || []).slice(0, 3).map((t) => `<article class="tcard">
   <div class="top"><div class="stat"><b>${esc(t.stat)}</b><span>${esc(t.stat_label)}</span></div><span class="tag">${esc(t.time)}</span></div>
-  <h3>${esc(t.title)}</h3><p>“${esc(t.quote)}”</p>
+  <h3>${esc(t.title)}</h3>${t.quote ? `<p>“${esc(t.quote)}”</p>` : t.highlights ? `<p style="font:400 15px/1.55 var(--sans);font-style:normal;color:var(--ink-2)">${esc(t.highlights)}</p>` : ''}
+  ${t.link ? `<a href="${esc(t.link)}" target="_blank" rel="noopener" style="font-size:14px;font-weight:500;color:var(--olive)">▶ Watch ${esc(t.name.split(' ')[0])}'s story</a>` : ''}
   <div class="who"><span>${esc(t.name)}${t.age ? ', ' + esc(t.age) : ''}</span><span>${esc(t.pillar)}</span></div></article>`).join('');
+if ((C.transformations || []).length > 3) $('tgrid').insertAdjacentHTML('afterend', `<p style="text-align:center;margin-top:20px"><a href="app/#/stories" style="color:var(--olive);font-weight:500">See all ${C.transformations.length} stories →</a></p>`);
 $('quotes').innerHTML = (C.testimonials || []).slice(0, 3).map((q) => `<div><p>“${esc(q.quote)}”</p><span>${esc(q.name)} · <b>${esc(q.program)}</b></span></div>`).join('');
 
 // Store badges (hidden until links exist; PWA install hint otherwise)

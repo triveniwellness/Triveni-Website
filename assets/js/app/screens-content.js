@@ -85,12 +85,13 @@ export async function stories(_, q) {
   const T = C.transformations || [];
   const draw = () => T.map((t, i) => `<div class="tstory"><button data-i="${i}" aria-expanded="${open === i}"><span class="th" style="${bg(t.image || 'mind')}"></span>
       <span><span class="small" style="color:var(--gold)">${esc(t.pillar)} · ${esc(t.time)}</span><br><b class="serif" style="font-size:17px">${esc(t.title)}</b><br><span class="small muted">${esc(t.name)}${t.age ? ', ' + esc(t.age) : ''}</span></span><span class="st">${esc(t.stat)}</span></button>
-      ${open === i ? `<div class="tsteps"><p style="font:italic 500 17px var(--serif);margin-bottom:14px">“${esc(t.quote)}”</p>
-        ${['discover', 'assess', 'transform', 'maintain'].filter((k) => t[k]).map((k, j, arr) => `<div class="s"><div class="n"><b>${j + 1}</b>${j < arr.length - 1 ? '<i></i>' : ''}</div><div><strong>${k[0].toUpperCase() + k.slice(1)}</strong><p>${esc(t[k])}</p></div></div>`).join('')}
+      ${open === i ? `<div class="tsteps">${t.quote ? `<p style="font:italic 500 17px var(--serif);margin-bottom:14px">“${esc(t.quote)}”</p>` : t.highlights ? `<p style="font-size:15px;line-height:1.5;margin-bottom:14px;color:var(--ink-2)">${esc(t.highlights)}</p>` : ''}
+        ${[['discover', 'Before'], ['assess', 'What we found'], ['transform', 'What we did'], ['maintain', 'Now']].filter(([k]) => t[k]).map(([k, label], j, arr) => `<div class="s"><div class="n"><b>${j + 1}</b>${j < arr.length - 1 ? '<i></i>' : ''}</div><div><strong>${label}</strong><p>${esc(t[k])}</p></div></div>`).join('')}
+        ${t.link ? `<a class="btn btn-outline btn-sm" href="${esc(t.link)}" target="_blank" rel="noopener" style="margin-top:4px">▶ Watch full story</a>` : ''}
         <p class="small muted" style="margin-top:6px">Result: ${esc(t.stat)} ${esc(t.stat_label)}. Individual results vary; medication changes only under your doctor's supervision.</p></div>` : ''}</div>`).join('');
   const ft = C.featured_testimonial || {};
   const html = `<div class="pad"><div class="grp" style="margin-top:0">TRANSFORMATION JOURNEYS</div><div class="stack" id="tl">${draw()}</div>
-    <div class="grp" style="margin-top:26px">IN THEIR WORDS</div>
+    ${ft.video_link || ft.quote || (C.testimonials || []).length ? `<div class="grp" style="margin-top:26px">IN THEIR WORDS</div>` : ''}
     ${ft.video_link ? `<a class="card row" href="${esc(ft.video_link)}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;margin-bottom:12px"><span style="width:84px;height:64px;border-radius:12px;background:url('${img('video')}') center/cover;flex:none"></span><span><b class="serif" style="font-size:18px">${esc(ft.name)}'s story</b><br><span class="small muted">Watch video →</span></span></a>` : ''}
     <div class="stack">${[ft.quote ? { quote: ft.quote, name: ft.name, program: '' } : null, ...(C.testimonials || [])].filter(Boolean).map((s) => `<div class="quote"><div style="color:var(--gold);font-size:13px">★★★★★</div><p style="font-size:17px;margin:6px 0">“${esc(s.quote)}”</p><div class="between small"><span>— ${esc(s.name)}</span><span style="color:var(--gold)">${esc(s.program || '')}</span></div></div>`).join('')}</div></div>`;
   return { title: 'Success Stories', html, mount: (el) => {

@@ -70,64 +70,102 @@ play_store:
 
 ## Featured testimonial
 
-quote: Triveni Wellness has truly transformed my life. I feel healthier, more confident and mentally at peace.
-name: Neha Sharma
+<!-- Optional. A short quote in the client's own words + a video link (YouTube or Instagram). Leave empty to hide. -->
+quote:
+name:
 video_link:
 
 ## Testimonials
 
-- quote: Lost 9 kg in four months without ever feeling hungry. The plan fit my family meals perfectly.
-  name: Rohan Kulkarni
+<!-- Short quotes in the client's OWN words only (e.g. from their video). Leave empty to hide. Example:
+- quote: The words they actually said.
+  name: Client name
   program: Body Wellness
-- quote: My skin has never looked this calm. They explained every step and never pushed treatments.
-  name: Aditi Joshi
-  program: Aesthetic Wellness
-- quote: I finally sleep through the night. The mindfulness sessions changed how I handle work stress.
-  name: Sameer Patil
-  program: Mind Wellness
+-->
 
 ## Transformations
 
-<!-- Publish real stories only with the client's written consent. image can be mind, body or aesthetic. -->
-- name: Priya Deshmukh
-  age: 38
-  title: Lost 18 kg and kept it off
-  pillar: Body Wellness
-  time: 7 months
-  stat: −18 kg
+<!-- Real client stories, shared with each client's consent. Keep every line short.
+     The website shows the FIRST 3; the app shows all. Reorder to change which appear first.
+     stat + stat_label = the big result. highlights = one line of key results (no quote marks).
+     quote = only if the client said it in their own words (optional).
+     discover = Before · transform = What we did · maintain = Now.  (assess = What we found, optional)
+     image = card thumbnail: body, art-nutrition, art-stress or mind.
+     link = their Instagram / YouTube video (optional) → shows a "Watch full story" button. -->
+- name: Poonam Sharma
+  title: 12 kg lighter, cholesterol and liver markers improved
+  pillar: Body + Mind + Aesthetic
+  time: 40 days
+  stat: −12 kg
+  stat_label: weight (84 → 72 kg)
+  image: body
+  highlights: Cholesterol 247 → 178 · Triglycerides 157 → 79 · Less pain, more energy
+  discover: 84 kg, high cholesterol, raised liver enzymes, a 12-year thyroid history, knee and back pain, anxiety.
+  transform: A 40-day personalised diet programme.
+  maintain: 72 kg. Total cholesterol 247 → 178, LDL 169 → 122, triglycerides 157 → 79, SGOT 48.6 → 29.3, SGPT 42.4 → 21.3. Walks easily, less pain, calmer, better digestion and skin.
+  link:
+- name: Dattatraya Ganesh Kodolikar
+  age: 51
+  title: 11 kg lighter, blood sugar on the way down
+  pillar: Body + Mind + Aesthetic
+  time: 70 days
+  stat: −11 kg
+  stat_label: weight
+  image: art-nutrition
+  highlights: Fasting sugar 233 → 176 · Triglycerides 397 → 188 · Calmer, sharper, more energy
+  discover: Diabetes with neuropathy and retinopathy history, acidity, bloating, body pain and afternoon fatigue.
+  transform: A 70-day diet and lifestyle programme.
+  maintain: 11 kg lighter. Average sugar 276 → 185, fasting 233 → 176, triglycerides 397 → 188. Less neuropathy discomfort, no acidity, better sleep, focus and mood.
+  link:
+- name: Jasmine
+  title: Breathing easier and dancing again
+  pillar: Body + Aesthetic
+  time: 40 days
+  stat: −8 kg
+  stat_label: weight (up to)
+  image: art-stress
+  highlights: Pollution allergies settled · Skin about two shades brighter · Travels to the hills with ease
+  discover: Breathing difficulty and allergies triggered by pollution.
+  transform: A 40-day diet-based wellness programme.
+  maintain: Up to 8 kg lighter, breathing comfortably, allergies settled, brighter skin. Dancing again and travelling to higher altitudes with ease.
+  link:
+- name: Pallavi Verma
+  age: 36
+  title: Less pain, more comfort and independence
+  pillar: Body + Mind + Aesthetic
+  time: 60 days
+  stat: −5 kg
+  stat_label: weight
+  image: mind
+  highlights: Joint pain and stiffness eased · Better digestion and sleep · Natural glow
+  discover: Living with rheumatoid arthritis and lupus (SLE), with full-body pain, stiffness, heaviness and poor sleep.
+  transform: 60 days of diet and lifestyle changes.
+  maintain: 5 kg lighter, much less pain and stiffness, better digestion and sleep, reduced pigmentation. Her treating doctor has reduced her SLE medication by half.
+  link:
+- name: Girish Kadam
+  title: 6 kg lighter in 20 days, sharper at work
+  pillar: Body + Mind
+  time: 20 days
+  stat: −6 kg
   stat_label: weight
   image: body
-  quote: I had tried every diet. This was the first time someone looked at my sleep, my stress and my plate together.
-  discover: Started at 92 kg with PCOD, low energy and emotional eating in the evenings.
-  assess: Metabolic panel, food diary and stress mapping revealed insulin resistance and poor sleep.
-  transform: Home-style Maharashtrian meal plan, 30-min daily walks, mindful eating and weekly check-ins.
-  maintain: Now 74 kg, cycles regular, monthly sessions to stay on track.
-- name: Rajesh Iyer
-  age: 54
-  title: Off BP & diabetes medication completely
+  highlights: No more morning fatigue · Sharper focus at work · Clearer skin
+  discover: An engineer with morning lethargy, low energy and dipping focus at work.
+  transform: A 20-day healing and nutrition programme.
+  maintain: 6 kg lighter, energetic mornings, sharper focus, clearer and brighter skin, less facial fat.
+  link:
+- name: Vaishnavi
+  title: Cycle back on track, 5 kg lighter
   pillar: Body + Mind
-  time: 11 months
-  stat: 0
-  stat_label: daily tablets (from 3)
-  image: mind
-  quote: For nine years I took three tablets a day. Today my doctor and I agreed I don't need any of them.
-  discover: Type 2 diabetes and high BP for 9 years; HbA1c 8.1 on three daily medications.
-  assess: Joint review with his physician; lifestyle, diet and work-stress patterns mapped in detail.
-  transform: Low-GI nutrition, breathwork and meditation for stress, strength training — medication tapered under his doctor's supervision.
-  maintain: HbA1c 5.6 and BP 122/80 without medication; quarterly reviews continue.
-- name: Ananya Kapoor
-  age: 29
-  title: From burnout to inner calm
-  pillar: Mind Wellness
-  time: 4 months
-  stat: 7.5 h
-  stat_label: sleep (from 4 h)
-  image: aesthetic
-  quote: I used to live in my head. Learning to be present gave me my life back.
-  discover: Corporate burnout, panic episodes and 4 hours of broken sleep.
-  assess: Anxiety screening and sleep study identified chronic overthinking and screen overuse.
-  transform: Consciousness & meditation program, journaling, digital curfew and pranayama.
-  maintain: Panic-free for 3 months, 20-minute daily practice, sleeping 7.5 hours.
+  time: 2 months
+  stat: −5 kg
+  stat_label: weight
+  image: art-nutrition
+  highlights: Periods returned after 3 months (PCOD) · Better sleep · Skin glow
+  discover: PCOD with no periods for 3 months, and no weight loss despite 5 months at the gym.
+  transform: A 2-month wellness programme.
+  maintain: Periods returned, 5 kg lighter, better sleep, glowing skin, more energy and confidence.
+  link:
 
 ## Legal
 
