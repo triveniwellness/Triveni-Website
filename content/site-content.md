@@ -22,6 +22,7 @@ email: hello@triveniwellness.com
 ## Phones
 
 <!-- The first number is used for "Call" buttons. whatsapp is used for "Chat with your care team". Digits only for whatsapp, with country code. -->
+
 phone_primary: +91 84217 92551
 phone_secondary: +91 95409 61965
 whatsapp: 918421792551
@@ -37,6 +38,7 @@ rating_label: average from our patients
 ## Launch offer
 
 <!-- Leave offer_ends empty to hide the offer bar and countdown. Format: 2026-12-31T23:59:59+05:30 -->
+
 offer_show: yes
 offer_text: Launch offer · Triveni Plus first month just ₹599
 offer_ends: 2026-12-31T23:59:59+05:30
@@ -44,6 +46,7 @@ offer_ends: 2026-12-31T23:59:59+05:30
 ## Prices
 
 <!-- Display prices only. The amounts actually charged live in supabase/functions/razorpay-create-order — change both together. -->
+
 monthly_was: ₹3,999
 monthly_price: ₹999
 monthly_first: ₹599
@@ -57,6 +60,7 @@ annual_per_day: ₹23
 ## Social links
 
 <!-- Leave a link empty to hide that icon. -->
+
 instagram:
 youtube:
 facebook:
@@ -65,12 +69,14 @@ linkedin:
 ## App store links
 
 <!-- Leave empty until the store listings exist. The app also installs straight from the browser. -->
+
 app_store:
 play_store:
 
 ## Featured testimonial
 
 <!-- Optional. A short quote in the client's own words + a video link (YouTube or Instagram). Leave empty to hide. -->
+
 quote:
 name:
 video_link:
@@ -92,6 +98,7 @@ video_link:
      discover = Before · transform = What we did · maintain = Now.  (assess = What we found, optional)
      image = card thumbnail: body, art-nutrition, art-stress or mind.
      link = their Instagram / YouTube video (optional) → shows a "Watch full story" button. -->
+
 - name: Poonam Sharma
   title: 12 kg lighter, cholesterol and liver markers improved
   pillar: Body + Mind + Aesthetic
@@ -103,7 +110,7 @@ video_link:
   discover: 84 kg, high cholesterol, raised liver enzymes, a 12-year thyroid history, knee and back pain, anxiety.
   transform: A 40-day personalised diet programme.
   maintain: 72 kg. Total cholesterol 247 → 178, LDL 169 → 122, triglycerides 157 → 79, SGOT 48.6 → 29.3, SGPT 42.4 → 21.3. Walks easily, less pain, calmer, better digestion and skin.
-  link:
+  link: https://www.instagram.com/share/E-a-F8ocU
 - name: Dattatraya Ganesh Kodolikar
   age: 51
   title: 11 kg lighter, blood sugar on the way down
@@ -128,7 +135,7 @@ video_link:
   discover: Breathing difficulty and allergies triggered by pollution.
   transform: A 40-day diet-based wellness programme.
   maintain: Up to 8 kg lighter, breathing comfortably, allergies settled, brighter skin. Dancing again and travelling to higher altitudes with ease.
-  link:
+  link: https://www.instagram.com/share/G4US6KHzq
 - name: Pallavi Verma
   age: 36
   title: Less pain, more comfort and independence
@@ -141,7 +148,7 @@ video_link:
   discover: Living with rheumatoid arthritis and lupus (SLE), with full-body pain, stiffness, heaviness and poor sleep.
   transform: 60 days of diet and lifestyle changes.
   maintain: 5 kg lighter, much less pain and stiffness, better digestion and sleep, reduced pigmentation. Her treating doctor has reduced her SLE medication by half.
-  link:
+  link: https://www.instagram.com/share/IWFo4iUK1
 - name: Girish Kadam
   title: 6 kg lighter in 20 days, sharper at work
   pillar: Body + Mind
@@ -153,7 +160,7 @@ video_link:
   discover: An engineer with morning lethargy, low energy and dipping focus at work.
   transform: A 20-day healing and nutrition programme.
   maintain: 6 kg lighter, energetic mornings, sharper focus, clearer and brighter skin, less facial fat.
-  link:
+  link: https://www.instagram.com/share/GseADSzUM
 - name: Vaishnavi
   title: Cycle back on track, 5 kg lighter
   pillar: Body + Mind
@@ -165,11 +172,12 @@ video_link:
   discover: PCOD with no periods for 3 months, and no weight loss despite 5 months at the gym.
   transform: A 2-month wellness programme.
   maintain: Periods returned, 5 kg lighter, better sleep, glowing skin, more energy and confidence.
-  link:
+  link: https://www.instagram.com/share/ERuFOsjdy
 
 ## Legal
 
 <!-- Shown on the Privacy, Terms and Disclaimer pages. -->
+
 legal_entity: Triveni Wellness
 grievance_officer: Grievance Officer, Triveni Wellness
 grievance_email: hello@triveniwellness.com
