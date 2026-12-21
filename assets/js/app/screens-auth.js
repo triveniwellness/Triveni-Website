@@ -115,7 +115,7 @@ export async function signup(_, q) {
         }
         await ctx.refreshUser(); sessionStorage.removeItem('triveni_guest');
         toast(`Welcome, ${v.name.trim().split(' ')[0]}.`);
-        ctx.go(next || 'plans?welcome=1', { replace: true });
+        ctx.go(next || 'home', { replace: true });
       } catch (err) { toast(errMsg(err), true); busy(btn, false, 'Create Account'); }
     };
   } };

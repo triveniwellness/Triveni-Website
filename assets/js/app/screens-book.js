@@ -47,24 +47,20 @@ export async function book(_, q) {
   function gate(svc, code) {
     const freeLeft = !access.freeUsed && code !== "FREE_USED";
     const paid = svc && !isFree(svc);
-    const title = paid ? "Members-only session" : "Free session already used";
+    const title = paid ? "Part of a personalised plan" : "Free session already used";
     const msg = paid
       ? access.pending
-        ? `${esc(svc.name)} is for Triveni Plus members. Your membership request is pending; you can book this once our team confirms it.`
-        : !access.user
-          ? `${esc(svc.name)} is for Triveni Plus members. Sign in and join a plan to book it${freeLeft ? ", or start with a free session" : ""}.`
-          : `${esc(svc.name)} is for Triveni Plus members. Join a plan to book it${freeLeft ? ", or start with your free session" : ""}.`
-      : "Each person can book one free session. Join Triveni Plus to keep booking sessions with our team.";
+        ? `${esc(svc.name)} is part of a personalised plan. Your plan request is with our team; you can book this once they confirm it.`
+        : `${esc(svc.name)} is part of a personalised plan. Request a plan and our team will suggest what fits you${freeLeft ? ", or start with a free session" : ""}.`
+      : "Each person can book one free session. Request a personalised plan to keep booking sessions with our team.";
     sheet(
       `<div class="center" style="margin-bottom:10px">${LOCK.replace('width="12" height="12"', 'width="34" height="34"').replace("margin-right:5px;vertical-align:-1px", "color:var(--gold)")}</div>
       <h3 class="h2 center" style="margin-bottom:8px">${title}</h3><p class="muted center" style="margin-bottom:18px">${msg}</p>
       <div class="stack">
         ${
           access.pending
-            ? `<a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="${waLink(C, "Hi, I requested Triveni Plus in the app. Please help me complete it.")}">Follow up on WhatsApp</a>`
-            : !access.user
-              ? `<a class="btn btn-primary btn-block" href="#/login?next=${encodeURIComponent("plans")}" data-close>Sign in to join</a>`
-              : `<a class="btn btn-primary btn-block" href="#/plans" data-close>View membership plans</a>`
+            ? `<a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="${waLink(C, "Hi, I requested a personalised plan in the app. Please help me with it.")}">Follow up on WhatsApp</a>`
+            : `<button class="btn btn-primary btn-block" data-req>Request a personalised plan</button>`
         }
         ${freeLeft ? '<button class="btn btn-outline btn-block" data-free>Book my free session instead</button>' : ""}
         <button class="btn btn-ghost btn-block" data-close>Not now</button></div>`,
@@ -72,6 +68,10 @@ export async function book(_, q) {
         s.querySelectorAll("[data-close]").forEach((x) =>
           x.addEventListener("click", close),
         );
+        s.querySelector("[data-req]")?.addEventListener("click", () => {
+          close();
+          requestPlan();
+        });
         s.querySelector("[data-free]")?.addEventListener("click", async () => {
           close();
           S.service =
@@ -122,20 +122,20 @@ export async function book(_, q) {
         items: services.filter(isFree),
       };
       const groups = PILLARS.map((p) => ({
-        name: p.name.toUpperCase() + (open ? "" : " · MEMBERS"),
+        name: p.name.toUpperCase() + (open ? "" : " · WITH A PLAN"),
         items: services.filter((s) => s.pillar === p.id && !isFree(s)),
       }));
       const chip = (s) => {
         const ok = canBook(s);
-        return `<button class="chip ${S.service?.id === s.id ? "on" : ""} ${ok ? "" : "locked"}" data-svc="${s.id}" ${ok ? "" : 'aria-label="' + esc(s.name) + ' (members only)"'}>${ok ? "" : LOCK}${esc(s.name)}</button>`;
+        return `<button class="chip ${S.service?.id === s.id ? "on" : ""} ${ok ? "" : "locked"}" data-svc="${s.id}" ${ok ? "" : 'aria-label="' + esc(s.name) + ' (with a plan)"'}>${ok ? "" : LOCK}${esc(s.name)}</button>`;
       };
       body = `<h2 class="h2">What would you like help with?</h2>
         ${
           open
             ? ""
             : access.pending
-              ? `<div class="gatebar"><b>Your membership request is pending.</b> Member sessions unlock as soon as our team confirms it.${access.freeUsed ? "" : " Meanwhile you can book your free session."} <a href="${waLink(C, "Hi, I requested Triveni Plus in the app. Please help me complete it.")}" target="_blank" rel="noopener">Follow up on WhatsApp →</a></div>`
-              : `<div class="gatebar">${access.freeUsed ? "<b>You have used your free session.</b> Join Triveni Plus to book any session." : "<b>New here?</b> Your first session is free. Other sessions are for Triveni Plus members."} <a href="#/plans">View plans →</a></div>`
+              ? `<div class="gatebar"><b>Your plan request is with our team.</b> Plan sessions unlock as soon as they confirm it.${access.freeUsed ? "" : " Meanwhile you can book your free session."} <a href="${waLink(C, "Hi, I requested a personalised plan in the app. Please help me with it.")}" target="_blank" rel="noopener">Follow up on WhatsApp →</a></div>`
+              : `<div class="gatebar">${access.freeUsed ? "<b>You have used your free session.</b> Request a personalised plan to book more sessions." : "<b>New here?</b> Your first session is free. Other sessions are part of a personalised plan."}</div>`
         }
         ${(open ? [...groups, freeGroup] : [freeGroup, ...groups])
           .filter((g) => g.items.length)
@@ -144,7 +144,8 @@ export async function book(_, q) {
               `<div class="grp">${g.name}</div><div class="chips">${g.items.map(chip).join("")}</div>`,
           )
           .join("")}
-        ${S.tried && !v ? '<p class="small" style="color:var(--err);margin-top:12px">Please choose a service.</p>' : ""}`;
+        ${S.tried && !v ? '<p class="small" style="color:var(--err);margin-top:12px">Please choose a service.</p>' : ""}
+        ${open || access.pending ? "" : `<div class="card-soft" style="margin-top:22px"><span class="eyebrow">Personalised plans</span><div class="h3" style="margin:4px 0">A plan built around you</div><p class="small muted" style="margin-bottom:12px">Pricing depends on your concerns and consultation. Send a request and our care team will call you within 24 hours.</p><button class="btn btn-outline btn-sm btn-block" data-req>Request a plan</button><a class="link" style="display:block;text-align:center;margin-top:6px" href="${waLink(C, "Hi Triveni team, I'd like to know which plan suits me and its pricing.")}" target="_blank" rel="noopener">Or consult the team on WhatsApp</a></div>`}`;
     } else if (S.step === 1) {
       body = `<h2 class="h2">${resched ? "Choose a new time" : "Choose a date & time"}</h2><p class="small muted" style="margin:4px 0 6px">${esc(S.service?.name || "")} · ${esc(C.clinic.city)} clinic</p>
         ${resched ? `<div class="summary small" style="margin:10px 0">Currently: ${fmt.longDate(resched.starts_at)} · ${fmt.time(resched.starts_at)}</div>` : ""}
@@ -247,6 +248,39 @@ export async function book(_, q) {
       downloadICS({ ...S.result, duration_min: S.service?.duration_min }, C),
     );
     el.querySelector("[data-next]")?.addEventListener("click", next);
+    el.querySelectorAll("[data-req]").forEach((b) => b.addEventListener("click", requestPlan));
+  }
+
+  // Personalised plan request: lands in Admin → Memberships as "pending"; the team follows up
+  async function requestPlan() {
+    if (!ctx.user) return ctx.go("login?next=" + encodeURIComponent("book?request=1"));
+    if (access.member || ctx.member?.status === "active") return toast("You already have an active plan.");
+    if (access.pending || ctx.member?.status === "pending") return toast("Your plan request is already with our team.");
+    sheet(
+      `<h3 class="h2" style="margin-bottom:8px">Request a personalised plan</h3>
+      <p class="muted" style="margin-bottom:18px">Our care team will call you within 24 hours to understand your concerns and suggest the plan and pricing that fit you.</p>
+      <div class="stack"><button class="btn btn-primary btn-block" data-send>Send request</button><button class="btn btn-ghost btn-block" data-close>Not now</button></div>`,
+      (s, close) => {
+        s.querySelector("[data-close]").onclick = close;
+        s.querySelector("[data-send]").onclick = async (e) => {
+          e.target.disabled = true;
+          e.target.textContent = "Sending…";
+          try {
+            await api.requestMembership("monthly");
+            await ctx.refreshUser();
+            access.pending = true;
+            close();
+            sheet(`<div class="done"><div class="tick">✓</div><h2 class="h1">Request received</h2><p class="muted" style="margin:10px 0 18px">Our care team will call you within 24 hours to discuss your personalised plan.</p>
+              <a class="btn btn-primary btn-block" target="_blank" rel="noopener" href="${waLink(C, "Hi, I requested a personalised plan in the app. Please help me with it.")}">Speed it up on WhatsApp</a></div>`);
+            draw();
+          } catch (err) {
+            toast(errMsg(err), true);
+            e.target.disabled = false;
+            e.target.textContent = "Send request";
+          }
+        };
+      },
+    );
   }
 
   async function next() {
@@ -313,6 +347,7 @@ export async function book(_, q) {
       if (S.step === 1) await loadSlots();
       draw();
       if (wanted && !svc0) gate(wanted);
+      else if (q.request && !resched) requestPlan();
     },
   };
 }

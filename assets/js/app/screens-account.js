@@ -314,10 +314,10 @@ export async function contact() {
         ? `<div class="me"><span class="avatar">${esc(initial(user))}</span><div style="min-width:0;flex:1"><b>${esc(user.full_name)}</b><span>${esc(user.email)} · ${user.provider === "google" ? "Google" : "Email"}</span></div><a class="link" href="#/profile">Edit</a></div>
       ${
         member?.status === "active"
-          ? `<div class="member-pill">✦ Triveni Plus · ${member.plan === "annual" ? "Annual" : "Monthly"} · active${member.renews_at ? `<br><span class="small">Renews ${fmt.shortDate(member.renews_at + "T12:00:00+05:30")}</span>` : ""}</div>`
+          ? `<div class="member-pill">✦ Personalised plan · active${member.renews_at ? `<br><span class="small">Renews ${fmt.shortDate(member.renews_at + "T12:00:00+05:30")}</span>` : ""}</div>`
           : member?.status === "pending"
-            ? `<div class="member-pill" style="background:#f7e7cf;color:#7a5524">Membership request received. Our team will contact you to complete payment.</div>`
-            : `<a class="btn btn-gold btn-block" href="#/plans">Join Triveni Plus · first month ${esc(C.prices.monthly_first)}</a>`
+            ? `<div class="member-pill" style="background:#f7e7cf;color:#7a5524">Plan request received. Our team will contact you to discuss your plan.</div>`
+            : `<a class="btn btn-gold btn-block" href="#/book?request=1">Request a personalised plan</a>`
       }
       <div class="menu">
         <a href="#/bookings"><span class="g">▤</span>My bookings<span class="ar">›</span></a>

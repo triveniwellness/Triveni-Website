@@ -3,7 +3,7 @@ import { esc, logoHTML, waLink, telLink, countdown } from './ui.js';
 
 export function renderChrome(C, P = '') {
   const home = P || './';
-  const links = [['Services', 'services'], ['How it works', 'how'], ['App', 'app'], ['Membership', 'membership'], ['Stories', 'stories'], ['Insights', 'insights']];
+  const links = [['Services', 'services'], ['How it works', 'how'], ['App', 'app'], ['Plans', 'membership'], ['Stories', 'stories'], ['Insights', 'insights']];
   const offer = document.getElementById('offer');
   if (offer && C.offerActive) {
     offer.innerHTML = `<div class="offer"><span><span class="dot"></span>${esc(C.launch_offer.offer_text)}</span><span class="cd" data-cd></span><a href="${home}#membership">See plans →</a></div>`;

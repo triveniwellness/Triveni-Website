@@ -17,7 +17,7 @@ export async function home() {
     <div class="eyebrow">${user ? `Namaste, ${esc(firstName(user))}` : esc(C.clinic.tagline)}</div>
     <h1>Where mind, body and soul find <em>balance.</em></h1>
     <p class="muted" style="font-size:15px">A holistic wellness clinic for a healthier, happier and more confident you.</p>
-    <a class="btn btn-primary" style="margin-top:16px" href="#/book">Book Your Consultation →</a>
+    <a class="btn btn-primary" style="margin-top:16px" href="#/book?service=free-consult">Book a free consultation</a>
     <div class="art" role="img" aria-label="Woman meditating"></div>
   </div>
   <div class="triad">${PILLARS.map((p) => `<a href="#/pillar/${p.id}"><span class="l">${p.letter}</span><b>${p.triad}</b><span>${p.triadDesc}</span></a>`).join('')}</div>
@@ -31,15 +31,13 @@ export async function home() {
         <a href="#/progress"><span class="g">↗</span>My progress</a>
         <a href="${waLink(C)}" target="_blank" rel="noopener"><span class="g">✆</span>Chat with care team</a>
       </div>` : ''}
-    ${member?.status === 'active' ? `<div class="member-pill" style="margin-top:16px">✦ Triveni Plus · ${member.plan === 'annual' ? 'Annual' : 'Monthly'} · active</div>` : `
+    ${member?.status === 'active' ? `<div class="member-pill" style="margin-top:16px">✦ Personalised plan · active</div>` : `
     <div class="promo" style="margin-top:16px">
-      <div class="between"><span class="k">TRIVENI PLUS MEMBERSHIP</span><span class="tag" style="background:var(--gold);color:#fff">75% OFF</span></div>
-      <div class="h">Your complete wellness, one membership</div>
-      <div class="p"><s>${esc(P.monthly_was)}</s><b>${esc(P.monthly_price)}</b><span>/month</span></div>
-      <div class="two"><div><small>FIRST MONTH</small><b>just ${esc(P.monthly_first)}</b></div><div><small>ANNUAL</small><b>${esc(P.annual_price)}/mo</b></div></div>
-      ${C.offerActive || sp.joined_count ? `<div class="small" style="color:#cfc8b3;margin-bottom:12px">${C.offerActive ? `Offer ends in <span data-cd>${countdown(C.launch_offer.offer_ends)}</span>` : ''}${C.offerActive && sp.joined_count ? ' · ' : ''}${sp.joined_count ? `${esc(sp.joined_count)} joined this month` : ''}</div>` : ''}
-      ${member?.status === 'pending' ? `<a class="btn btn-gold" href="#/plans">Membership request pending →</a>` : `<a class="btn btn-gold" href="#/plans">View Plans &amp; Subscribe →</a>`}
-      <a class="ghost" href="#/book?service=free-demo-week" style="display:block;text-align:center">Not sure? Try a free demo week</a>
+      <span class="k">PERSONALISED PLANS</span>
+      <div class="h">A plan built around you</div>
+      <p class="small" style="color:#cfc8b3;margin:6px 0 14px">Pricing depends on your concerns and consultation. Start free and our care team will suggest what fits you.</p>
+      ${member?.status === 'pending' ? `<a class="btn btn-gold" href="${waLink(C, 'Hi, I requested a personalised plan in the app. Please help me with it.')}" target="_blank" rel="noopener">Plan request received · Follow up</a>` : `<a class="btn btn-gold" href="#/book?service=free-consult">Book a free consultation</a>`}
+      <a class="ghost" href="#/book?service=free-demo-week" style="display:block;text-align:center">Or try a free 7-day demo week</a>
     </div>`}
     <div class="sec-t"><span class="h3">Our Wellness Pillars</span><a class="link" href="#/services">All →</a></div>
     <div class="stack">${PILLARS.map((p) => `<a class="pcard" href="#/pillar/${p.id}" style="text-decoration:none;color:inherit"><span class="ph" style="${bg(p.id)}"></span><span><b style="font-size:20px">${p.name}</b><i>${p.tag}</i><span>${p.short}</span><span class="more">Learn More →</span></span></a>`).join('')}</div>

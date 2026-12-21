@@ -39,7 +39,7 @@ rating_label: average from our patients
 
 <!-- Leave offer_ends empty to hide the offer bar and countdown. Format: 2026-12-31T23:59:59+05:30 -->
 
-offer_show: yes
+offer_show: no
 offer_text: Launch offer · Triveni Plus first month just ₹599
 offer_ends: 2026-12-31T23:59:59+05:30
 
@@ -181,4 +181,4 @@ video_link:
 legal_entity: Triveni Wellness
 grievance_officer: Grievance Officer, Triveni Wellness
 grievance_email: hello@triveniwellness.com
-last_updated: 27 November 2026
+last_updated: 21 December 2026

@@ -2,7 +2,7 @@
 import { loadContent, applyContent } from './content.js';
 import { renderChrome } from './site-chrome.js';
 import { PILLARS, SERVICES, ARTICLES, CONSCIOUS, JOURNEY, INCLUDES, VALUES, img } from './catalog.js';
-import { esc, fmt } from './ui.js';
+import { esc, fmt, waLink } from './ui.js';
 import { api } from './api/index.js';
 
 const $ = (id) => document.getElementById(id);
@@ -42,19 +42,13 @@ $('tgrid').innerHTML = (C.transformations || []).slice(0, 3).map((t) => `<articl
 if ((C.transformations || []).length > 3) $('tgrid').insertAdjacentHTML('afterend', `<p style="text-align:center;margin-top:20px"><a href="app/#/stories" style="color:var(--olive);font-weight:500">See all ${C.transformations.length} stories →</a></p>`);
 $('quotes').innerHTML = (C.testimonials || []).slice(0, 3).map((q) => `<div><p>“${esc(q.quote)}”</p><span>${esc(q.name)} · <b>${esc(q.program)}</b></span></div>`).join('');
 
-// Store badges (hidden until links exist; PWA install hint otherwise)
-const st = C.app_store_links || {};
-const badges = [['', 'Download on the', 'App Store', st.app_store], ['▶', 'Get it on', 'Google Play', st.play_store]].filter((b) => b[3]);
-$('badges').innerHTML = badges.length
-  ? badges.map(([g, s, b, u]) => `<a class="store" href="${esc(u)}" target="_blank" rel="noopener"><span>${g}</span><span><small>${s}</small><b>${b}</b></span></a>`).join('')
-  : `<a class="store" href="app/"><span>⤓</span><span><small>Install from your browser</small><b>Open the Triveni app</b></span></a>`;
-
-if (C.offerActive) $('offerPill').hidden = false;
+// Plans section: "Consult the team" opens WhatsApp (pricing is shared after the consultation)
+$('consultWa').href = waLink(C, "Hi Triveni team, I'd like to know which plan suits me and its pricing.");
 
 // ── Interactive app preview ──
 const TABS = [
   ['+', 'Book in under a minute', 'Pick a service, day and time. Real availability, instant confirmation.', 'Book Appointment'],
-  ['✦', 'One membership, everything covered', `Unlimited consultations across all three pillars, from ${C.prices.annual_price}/month.`, 'Membership'],
+  ['✦', 'Start free, then a plan built for you', 'A free consultation or demo week first. Your care team then suggests the plan that fits you.', 'Start Free'],
   ['❀', 'Learn something every day', 'Short reads from our experts on mind, body and conscious living.', 'Wellness Insights'],
 ];
 const pv = { tab: 0, day: 0, time: null, billing: 'monthly', cat: 'All', days: [], slots: [], rules: null, service: SERVICES.find((s) => s.id === 'mind-mindfulness') };
@@ -82,16 +76,11 @@ async function renderPhone() {
     body.querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => { pv.time = b.dataset.t; renderPhone(); }));
     $('pvGo').onclick = () => { if (pv.time) location.href = `app/#/book?service=${pv.service.id}&date=${pv.days[pv.day]}&time=${pv.time}`; };
   } else if (pv.tab === 1) {
-    const a = pv.billing === 'annual', P = C.prices;
-    body.innerHTML = `<h3 style="font-size:24px">Choose your path to balance</h3><p class="small muted" style="margin:6px 0 14px">One membership. Mind, body and soul, fully covered.</p>
-      <div style="display:flex;background:var(--bg-2);border-radius:999px;padding:4px;margin-bottom:14px"><button class="btn btn-sm ${a ? 'btn-ghost' : 'btn-dark'}" style="flex:1" data-b="monthly">Monthly</button><button class="btn btn-sm ${a ? 'btn-dark' : 'btn-ghost'}" style="flex:1" data-b="annual">Annual · −30%</button></div>
-      <div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="badge ${a ? 'olive' : ''}">${a ? 'BEST VALUE · SAVE ' + P.annual_save : 'MOST POPULAR · 75% OFF'}</span>
-      <b class="serif" style="font-size:22px">Triveni Plus · ${a ? 'Annual' : 'Monthly'}</b>
-      <div class="price"><s>${a ? P.annual_was : P.monthly_was}</s><b style="font-size:36px">${a ? P.annual_price : P.monthly_price}</b><span>/month</span></div>
-      <span class="small muted">${a ? `${P.annual_total} billed once · about ${P.annual_per_day} a day` : `First month just ${P.monthly_first}`}</span>
-      <div class="check-list">${INCLUDES.slice(0, 3).map((x) => `<div>${esc(x.split(':')[0])}</div>`).join('')}</div>
-      <a class="btn btn-primary btn-block" href="app/#/plans?plan=${pv.billing}">${a ? 'Start Annual Plan' : 'Start for ' + P.monthly_first} →</a></div>`;
-    body.querySelectorAll('[data-b]').forEach((b) => (b.onclick = () => { pv.billing = b.dataset.b; renderPhone(); }));
+    body.innerHTML = `<h3 style="font-size:24px">Start free</h3><p class="small muted" style="margin:6px 0 14px">Both options are completely free. No card required.</p>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"><span class="badge olive">FREE</span><b class="serif" style="font-size:20px">7-day demo week</b><span class="small muted">One consultation, two guided meditations and a starter nutrition plan.</span>
+      <a class="btn btn-primary btn-block" href="app/#/book?service=free-demo-week">Schedule demo week</a></div>
+      <div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="badge olive">FREE</span><b class="serif" style="font-size:20px">Talk to an expert</b><span class="small muted">A 20-minute call to understand your goals and find the right plan.</span>
+      <a class="btn btn-outline btn-block" href="app/#/book?service=free-consult">Book free consultation</a></div>`;
   } else {
     const cats = ['All', 'Mind', 'Body', 'Consciousness'];
     const list = ARTICLES.map((a, i) => ({ ...a, i })).filter((a) => pv.cat === 'All' || a.cat === pv.cat.toUpperCase());

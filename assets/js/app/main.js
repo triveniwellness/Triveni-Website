@@ -7,7 +7,6 @@ import * as content from "./screens-content.js";
 import * as auth from "./screens-auth.js";
 import * as book from "./screens-book.js";
 import * as account from "./screens-account.js";
-import * as plans from "./screens-plans.js";
 
 const ROUTES = {
   home: content.home,
@@ -25,14 +24,13 @@ const ROUTES = {
   progress: account.progress,
   contact: account.contact,
   profile: account.profileEdit,
-  plans: plans.plans,
+  plans: book.book, // Plans merged into Book: old links still work
 };
 const NEEDS_LOGIN = new Set(["bookings", "progress", "profile"]);
 const TABS = [
   ["home", "Home", "⌂"],
   ["services", "Services", "❀"],
   ["book", "Book", "+"],
-  ["plans", "Plans", "✦"],
   ["contact", "Contact", "✆"],
 ];
 const TAB_OF = {

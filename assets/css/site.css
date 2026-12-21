@@ -219,3 +219,12 @@ body{overflow-x:hidden}
 .legal p{margin:0 0 12px}
 .legal ul{padding-left:20px}
 .legal .note{background:#f7e7cf;border-radius:14px;padding:14px 18px;font-size:14px;color:#7a5524;margin:20px 0}
+
+/* Personalised plan (no public pricing) */
+.plans-one{grid-template-columns:1fr;max-width:680px}
+.plans-one .check-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin:2px 0 8px}
+.plans-one .btn{margin-top:6px}
+.ctas .link{align-self:center;font-weight:500}
+@media (max-width:640px){.plans-one .check-list{grid-template-columns:1fr}}
+.link{color:var(--olive);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.link:hover{color:var(--ink)}
