@@ -228,3 +228,44 @@ body{overflow-x:hidden}
 @media (max-width:640px){.plans-one .check-list{grid-template-columns:1fr}}
 .link{color:var(--olive);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .link:hover{color:var(--ink)}
+
+/* Homepage: philosophy block, compact pillar cards, plan note */
+.philo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px 40px;align-items:center;max-width:860px;margin:0 auto 48px}
+.philo .emb{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.philo h2{font-size:clamp(30px,3.6vw,42px);color:var(--ink);margin:8px 0 12px}
+.philo p{color:var(--ink-2);max-width:60ch}
+.philo p+p{margin-top:10px}
+a.pillar{text-decoration:none;color:inherit}
+a.pillar .link{margin-top:auto}
+.plan-note{max-width:920px;margin:26px auto 0;text-align:center;color:var(--ink-2)}
+.plan-note b{color:var(--ink)}
+@media (max-width:700px){
+  .philo{grid-template-columns:1fr;text-align:center;justify-items:center;margin-bottom:36px}
+  .philo .emb{width:112px;height:112px}
+  .philo .emb svg{width:84px;height:auto}
+}
+
+/* Phone: keep the homepage short and skimmable */
+@media (max-width:700px){
+  .hero-art .arch{aspect-ratio:auto;height:240px;border-radius:160px 160px 22px 22px}
+  /* Stories: swipe sideways instead of three tall cards */
+  .tgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+  .tgrid::-webkit-scrollbar{display:none}
+  .tgrid .tcard{flex:0 0 84%;scroll-snap-align:start}
+  /* Pillars: photo beside the text */
+  .pillars{gap:12px}
+  a.pillar{flex-direction:row}
+  a.pillar .ph{aspect-ratio:auto;width:104px;flex:none}
+  a.pillar .bd{padding:14px 16px;gap:6px}
+  a.pillar h3{font-size:21px}
+  a.pillar .lt{display:none}
+  /* Journey: two columns, number beside the title */
+  .journey{grid-template-columns:1fr 1fr;gap:18px 16px}
+  .journey .n{margin-bottom:8px}
+  .journey .n b{width:32px;height:32px;font-size:16px}
+  .journey .n i{display:none}
+  .journey h3{font-size:20px;margin-bottom:4px}
+  .journey p{font-size:14px}
+  .ftr .grid{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .ftr .grid>div:first-child{grid-column:1/-1}
+}

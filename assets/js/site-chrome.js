@@ -3,7 +3,7 @@ import { esc, logoHTML, waLink, telLink, countdown } from './ui.js';
 
 export function renderChrome(C, P = '') {
   const home = P || './';
-  const links = [['Services', 'services'], ['How it works', 'how'], ['App', 'app'], ['Plans', 'membership'], ['Stories', 'stories'], ['Insights', 'insights']];
+  const links = [['Stories', 'stories'], ['Services', 'services'], ['How it works', 'how'], ['Plans', 'membership']];
   const offer = document.getElementById('offer');
   if (offer && C.offerActive) {
     offer.innerHTML = `<div class="offer"><span><span class="dot"></span>${esc(C.launch_offer.offer_text)}</span><span class="cd" data-cd></span><a href="${home}#membership">See plans →</a></div>`;
@@ -27,8 +27,8 @@ export function renderChrome(C, P = '') {
     ftr.innerHTML = `<div class="wrap"><div class="grid">
       <div>${logoHTML(home)}<p style="margin-top:14px;font:italic 500 18px var(--serif)">${esc(C.clinic.tagline)}</p>
         ${socials.length ? `<div class="socials">${socials.map(([sh, l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${l}">${sh}</a>`).join('')}</div>` : ''}</div>
-      <div><h4>SERVICES</h4><a href="${home}#services">Mind Wellness</a><a href="${home}#services">Body Wellness</a><a href="${home}#services">Aesthetic Wellness</a><a href="${home}#how">Conscious Living</a></div>
-      <div><h4>TRIVENI</h4><a href="${home}#how">How it works</a><a href="${home}#membership">Membership</a><a href="${home}#stories">Success Stories</a><a href="${home}#insights">Wellness Insights</a></div>
+      <div><h4>SERVICES</h4><a href="${home}#services">Mind Wellness</a><a href="${home}#services">Body Wellness</a><a href="${home}#services">Aesthetic Wellness</a><a href="${P}app/#/about">Conscious Living</a></div>
+      <div><h4>TRIVENI</h4><a href="${home}#how">How it works</a><a href="${home}#membership">Plans</a><a href="${home}#stories">Success Stories</a><a href="${P}app/#/about">About us</a><a href="${P}app/#/insights">Wellness Insights</a></div>
       <div><h4>SUPPORT</h4><a href="${P}app/#/book">Book a consultation</a><a href="${P}app/#/book?service=free-demo-week">Free demo week</a><a href="${P}app/">Open the app</a><a href="${waLink(C)}" target="_blank" rel="noopener">WhatsApp us</a></div>
       <div><h4>VISIT</h4><span style="display:block;font-size:14px">${esc(C.clinic.address)}</span><span style="display:block;font-size:14px;margin:4px 0 6px">${esc(C.clinic.hours)}</span>
         ${ph.phone_primary ? `<a href="${telLink(ph.phone_primary)}">${esc(ph.phone_primary)}</a>` : ''}${ph.phone_secondary ? `<a href="${telLink(ph.phone_secondary)}">${esc(ph.phone_secondary)}</a>` : ''}
