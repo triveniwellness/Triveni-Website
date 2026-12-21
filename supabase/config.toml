@@ -4,3 +4,6 @@ verify_jwt = true
 
 [functions.razorpay-webhook]
 verify_jwt = false
+
+[functions.booking-notify]
+verify_jwt = false # called only by the database, checked with x-notify-secret
