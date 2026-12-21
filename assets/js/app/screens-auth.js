@@ -19,6 +19,7 @@ async function afterLogin(next) {
 
 async function google(next) {
   try {
+    if (next) sessionStorage.setItem('triveni_next', next); // survives the trip to Google and back
     const r = await api.signInWithGoogle();
     if (!r?.needsPicker) return; // Supabase: browser is redirecting to Google
     // Demo mode: imitate Google's account chooser
@@ -33,8 +34,9 @@ async function google(next) {
 
 export async function login(_, q) {
   const next = q.next ? decodeURIComponent(q.next) : '';
+  const forBooking = /^(book|plans)\b/.test(next);
   const html = `<div class="auth">${brand}
-    <h1 class="h1 center">Welcome back</h1><p class="muted center" style="margin-top:-8px">Sign in to continue your wellness journey.</p>
+    <h1 class="h1 center">${forBooking ? 'Sign in to book' : 'Welcome back'}</h1><p class="muted center" style="margin-top:-8px">${forBooking ? 'Sign in or create a free account to book your session. It takes a minute, and you can manage your bookings later.' : 'Sign in to continue your wellness journey.'}</p>
     <button class="gbtn" data-google><span class="G">G</span>Continue with Google</button>
     <div class="divider">or sign in with email</div>
     <form class="stack" novalidate id="lf">
@@ -44,13 +46,13 @@ export async function login(_, q) {
       <button class="btn btn-primary btn-block" type="submit" id="lgo">Sign In</button>
     </form>
     <div class="center small">New to Triveni? <a class="link" href="#/signup${next ? '?next=' + encodeURIComponent(next) : ''}">Create an account</a></div>
-    <button class="link" data-guest style="align-self:center">Continue as guest →</button>
+    ${forBooking ? '' : '<button class="link" data-guest style="align-self:center">Continue as guest →</button>'}
     ${api.mode === 'demo' ? `<div class="card-soft small"><b>Demo logins</b> (demo mode only)<br>Client: neha@triveni.demo / Demo@123<br>Admin: admin@triveni.demo / Admin@123 → <a href="../admin/">Admin panel</a></div>` : ''}
   </div>`;
   return { chrome: false, html, mount: (el) => {
     bindEyes(el);
     el.querySelector('[data-google]').onclick = () => google(next);
-    el.querySelector('[data-guest]').onclick = () => { sessionStorage.setItem('triveni_guest', '1'); ctx.go('home', { replace: true }); };
+    if (el.querySelector('[data-guest]')) el.querySelector('[data-guest]').onclick = () => { sessionStorage.setItem('triveni_guest', '1'); ctx.go('home', { replace: true }); };
     el.querySelector('[data-forgot]').onclick = async () => {
       const email = el.querySelector('#lemail').value.trim();
       if (!valid.email(email)) { setErr(el, 'lemail', 'Enter your email above, then tap “Forgot password?”'); return; }
@@ -87,11 +89,11 @@ export async function signup(_, q) {
       <button type="button" class="check" id="agree" aria-pressed="false"><span class="box"></span><span>I agree to the <a href="../legal/terms.html" target="_blank">Terms &amp; Conditions</a> and <a href="../legal/privacy.html" target="_blank">Privacy Policy</a>, and consent to Triveni storing my wellness information to provide my care.</span></button>
       <button class="btn btn-primary btn-block" type="submit" id="sgo">Create Account</button>
     </form>
-    <div class="center small">Already a member? <a class="link" href="#/login">Sign in</a></div></div>`;
+    <div class="center small">Already a member? <a class="link" href="#/login${next ? '?next=' + encodeURIComponent(next) : ''}">Sign in</a></div></div>`;
   return { chrome: false, html, mount: (el) => {
     bindEyes(el);
     let agree = false;
-    el.querySelector('[data-backlogin]').onclick = () => ctx.go('login', { replace: true });
+    el.querySelector('[data-backlogin]').onclick = () => ctx.go('login' + (next ? '?next=' + encodeURIComponent(next) : ''), { replace: true });
     el.querySelector('[data-google]').onclick = () => google(next);
     const ag = el.querySelector('#agree');
     ag.onclick = (e) => { if (e.target.tagName === 'A') return; agree = !agree; ag.classList.toggle('on', agree); ag.classList.remove('invalid'); ag.querySelector('.box').textContent = agree ? '✓' : ''; ag.setAttribute('aria-pressed', agree); };
@@ -110,6 +112,7 @@ export async function signup(_, q) {
       try {
         const r = await api.signUp(v);
         if (r?.needsConfirm) {
+          if (next) sessionStorage.setItem('triveni_next', next); // the email link brings them back here
           el.innerHTML = `<div class="auth center">${brand}<h1 class="h1">Check your email</h1><p class="muted">We sent a confirmation link to <b>${esc(v.email)}</b>. Open it on this device to finish creating your account.</p><a class="btn btn-outline" href="#/login">Back to sign in</a></div>`;
           return;
         }

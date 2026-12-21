@@ -103,8 +103,8 @@ export const api = {
 export const errMsg = (e) =>
   String(
     e?.userMessage || e?.message || "Something went wrong. Please try again.",
-  ).replace(/^(MEMBERS_ONLY|FREE_USED):\s*/, "");
+  ).replace(/^(MEMBERS_ONLY|FREE_USED|LOGIN_REQUIRED|PHONE_VERIFY):\s*/, "");
 export const errCode = (e) =>
   (String(e?.userMessage || e?.message || "").match(
-    /^(MEMBERS_ONLY|FREE_USED):/,
+    /^(MEMBERS_ONLY|FREE_USED|LOGIN_REQUIRED|PHONE_VERIFY):/,
   ) || [])[1] || "";

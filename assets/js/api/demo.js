@@ -334,23 +334,35 @@ export const demo = {
     note,
     asGuest,
   }) {
+    const me = currentUser();
+    if (!me) err("LOGIN_REQUIRED: Please sign in to book a session.");
     const d = db();
     const svc = checkSlot(d, service_id, starts_at);
-    const me = currentUser();
     const staff = ["staff", "admin"].includes(me?.role);
     if (asGuest && !staff) err("Staff access only.");
+    // Phone check on the first booking. Off by default, like the live site.
+    // To try it in demo mode run in the console: localStorage.setItem("triveni_demo_otp", "1")
+    if (
+      !staff &&
+      localStorage.getItem("triveni_demo_otp") === "1" &&
+      !d.bookings.some((b) => b.user_id === me.id)
+    ) {
+      const u = d.users.find((x) => x.id === me.id);
+      if (u.phone_verified !== phone)
+        err("PHONE_VERIFY: Please confirm your mobile number to book your first session.");
+    }
     if (!staff) {
       if (!isFree(svc)) {
         if (!me)
           err(
-            "MEMBERS_ONLY: Please sign in and join Triveni Plus to book this session.",
+            "MEMBERS_ONLY: Please sign in and request a personalised plan to book this session.",
           );
         const active = d.memberships.some(
           (m) => m.user_id === me.id && m.status === "active",
         );
         if (!active)
           err(
-            "MEMBERS_ONLY: This session is for Triveni Plus members. Join a plan, or book your free session first.",
+            "MEMBERS_ONLY: This session is part of a personalised plan. Request a plan, or book your free session first.",
           );
       } else {
         const used = d.bookings.some(
@@ -361,7 +373,7 @@ export const demo = {
         );
         if (used)
           err(
-            "FREE_USED: You have already used your free session. Join Triveni Plus to keep booking.",
+            "FREE_USED: You have already used your free session. Request a personalised plan to keep booking.",
           );
       }
     }
@@ -381,6 +393,19 @@ export const demo = {
     d.bookings.push(b);
     save(d);
     return b;
+  },
+  // Demo phone check: no SMS is sent, the code is always 123456
+  async sendPhoneOtp(phone) {
+    requireUser();
+    sessionStorage.setItem("triveni_demo_otp_phone", phone);
+  },
+  async verifyPhoneOtp(phone, token) {
+    const me = requireUser();
+    if (sessionStorage.getItem("triveni_demo_otp_phone") !== phone || String(token).trim() !== "123456")
+      err("That code is not right. Please check it and try again.");
+    const d = db();
+    d.users.find((x) => x.id === me.id).phone_verified = phone;
+    save(d);
   },
   async myBookings() {
     const me = requireUser();

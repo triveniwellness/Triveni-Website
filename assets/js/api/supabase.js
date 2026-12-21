@@ -226,6 +226,21 @@ export const supa = {
       }),
     );
   },
+  // One-time phone check before the first booking (Supabase Phone auth sends the SMS)
+  async sendPhoneOtp(phone) {
+    const s = await client();
+    const { error } = await s.auth.updateUser({ phone: "+91" + phone });
+    fail(error);
+  },
+  async verifyPhoneOtp(phone, token) {
+    const s = await client();
+    const { error } = await s.auth.verifyOtp({
+      phone: "+91" + phone,
+      token: String(token).trim(),
+      type: "phone_change",
+    });
+    fail(error);
+  },
   async myBookings() {
     const u = await requireMe();
     const s = await client();

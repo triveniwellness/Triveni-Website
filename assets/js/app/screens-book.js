@@ -161,7 +161,6 @@ export async function book(_, q) {
     } else if (S.step === 2) {
       const e = (ok, m) => (S.tried && !ok ? m : "");
       body = `<h2 class="h2">Your details</h2>
-        ${!user ? `<div class="card-soft small" style="margin:12px 0">Booking as a guest. <a class="link" href="#/login?next=${encodeURIComponent("book?service=" + (S.service?.id || ""))}">Sign in</a> to see and manage this booking later.</div>` : ""}
         <div class="stack" style="margin-top:14px">
           <label class="field ${e(valid.name(S.name), 1) ? "invalid" : ""}">Full name<input id="bname" maxlength="120" value="${esc(S.name)}" placeholder="e.g. Neha Sharma" autocomplete="name"><span class="err">${e(valid.name(S.name), "Please enter your name")}</span></label>
           <label class="field ${e(valid.phone(S.phone), 1) ? "invalid" : ""}">Mobile number<input id="bphone" maxlength="14" value="${esc(S.phone)}" inputmode="numeric" placeholder="98765 43210" autocomplete="tel-national"><span class="err">${e(valid.phone(S.phone), "Enter a valid 10-digit mobile number")}</span></label>
@@ -174,7 +173,7 @@ export async function book(_, q) {
         <p class="muted">We'll confirm on +91 ${esc(cleanPhone(S.phone))}. Take a deep breath. Your journey begins.</p>
         <div class="summary" style="margin:18px 0;text-align:left"><b>${esc(b.service_name)}</b><br>${fmt.longDate(b.starts_at)} · ${fmt.time(b.starts_at)} · ${esc(b.mode)}<br>${esc(C.clinic.name)}, ${esc(C.clinic.city)}</div>
         <div class="stack"><button class="btn btn-outline btn-block" data-ics>Add to calendar</button>
-        ${user ? '<a class="btn btn-primary btn-block" href="#/bookings">View my bookings</a>' : '<a class="btn btn-primary btn-block" href="#/signup">Create an account to manage bookings</a>'}
+        <a class="btn btn-primary btn-block" href="#/bookings">View my bookings</a>
         <a class="link" href="${waLink(C, `Hi, I just booked ${b.service_name} on ${fmt.longDate(b.starts_at)} at ${fmt.time(b.starts_at)}.`)}" target="_blank" rel="noopener">Questions? WhatsApp us →</a>
         <a class="link" href="#/home">Back to Home</a></div></div>`;
     }
@@ -283,6 +282,84 @@ export async function book(_, q) {
     );
   }
 
+  // One-time SMS check of the mobile number before the first booking.
+  // Only shown when the database asks for it (switched off until an SMS provider is set up).
+  function verifyPhone(phone) {
+    return new Promise((resolve) => {
+      let ok = false;
+      sheet(
+        `<h3 class="h2" style="margin-bottom:8px">Confirm your mobile number</h3>
+        <p class="muted" style="margin-bottom:16px">We'll send a 6-digit code by SMS to <b>+91 ${esc(phone)}</b>. You only need to do this once, before your first booking.</p>
+        <div class="stack" data-s1><button class="btn btn-primary btn-block" data-send>Send code</button><button class="btn btn-ghost btn-block" data-close>Change number</button></div>
+        <div class="stack" data-s2 style="display:none">
+          <label class="field" id="f-otp">6-digit code<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"><span class="err"></span></label>
+          ${api.mode === "demo" ? '<p class="small muted">Demo mode: no SMS is sent. Use 123456.</p>' : ""}
+          <button class="btn btn-primary btn-block" data-verify>Verify and book</button>
+          <button class="link" data-resend style="align-self:center" disabled>Resend code in 30s</button>
+        </div>`,
+        (s, close) => {
+          const f = s.querySelector("#f-otp"),
+            inp = s.querySelector("#otp"),
+            rs = s.querySelector("[data-resend]");
+          const setErr = (m) => {
+            f.classList.toggle("invalid", !!m);
+            f.querySelector(".err").textContent = m || "";
+          };
+          let timer;
+          const cooldown = () => {
+            let n = 30;
+            rs.disabled = true;
+            clearInterval(timer);
+            timer = setInterval(() => {
+              n--;
+              rs.textContent = n > 0 ? `Resend code in ${n}s` : "Resend code";
+              if (n <= 0) {
+                clearInterval(timer);
+                rs.disabled = false;
+              }
+            }, 1000);
+          };
+          const send = async (btn) => {
+            btn.disabled = true;
+            try {
+              await api.sendPhoneOtp(phone);
+              s.querySelector("[data-s1]").style.display = "none";
+              s.querySelector("[data-s2]").style.display = "";
+              inp.focus();
+              cooldown();
+            } catch (err) {
+              toast(errMsg(err), true);
+              btn.disabled = false;
+            }
+          };
+          s.querySelector("[data-close]").onclick = close;
+          s.querySelector("[data-send]").onclick = (e) => send(e.target);
+          rs.onclick = () => send(rs);
+          inp.oninput = () => {
+            inp.value = inp.value.replace(/\D/g, "").slice(0, 6);
+            setErr("");
+          };
+          s.querySelector("[data-verify]").onclick = async (e) => {
+            if (inp.value.length !== 6) return setErr("Enter the 6-digit code from the SMS");
+            e.target.disabled = true;
+            e.target.textContent = "Checking…";
+            try {
+              await api.verifyPhoneOtp(phone, inp.value);
+              ok = true;
+              clearInterval(timer);
+              close();
+            } catch (err) {
+              setErr(errMsg(err));
+              e.target.disabled = false;
+              e.target.textContent = "Verify and book";
+            }
+          };
+        },
+        () => resolve(ok),
+      );
+    });
+  }
+
   async function next() {
     if (S.saving) return;
     if (!valids()[S.step]) {
@@ -317,6 +394,14 @@ export async function book(_, q) {
       S.step = 3;
     } catch (e) {
       const code = errCode(e);
+      if (code === "LOGIN_REQUIRED")
+        return ctx.go("login?next=" + encodeURIComponent("book?service=" + S.service.id), { replace: true });
+      if (code === "PHONE_VERIFY") {
+        S.saving = false;
+        draw();
+        if (await verifyPhone(cleanPhone(S.phone))) return next();
+        return;
+      }
       if (code) {
         const tried = S.service;
         S.saving = false;

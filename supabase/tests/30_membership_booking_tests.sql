@@ -1,4 +1,5 @@
--- LOCAL TEST ONLY. Run after 00 stub, migrations 001–004, tests 10 and 20, then migration 006.
+-- LOCAL TEST ONLY. Run after 00 stub, migrations 001–004, tests 10 and 20, then migrations 006 (and 007).
+-- Since 007 guests cannot book at all, so the guest cases below expect a refusal.
 \set ON_ERROR_STOP 0
 create table if not exists public._mem(n serial, name text, ok boolean, detail text);
 grant all on public._mem to anon, authenticated; grant usage on sequence public._mem_n_seq to anon, authenticated;
@@ -38,13 +39,13 @@ reset role;
 set role anon; select set_config('request.jwt.claim.sub','',false); select set_config('request.headers','{"x-forwarded-for":"7.7.7.2"}',false);
 do $$ begin perform public.create_booking('free-consult',(select s from s6 where i=5),'In-clinic','Same Phone','9000000101','');
   insert into _mem(name,ok) values ('free session matched by phone (guest)', false);
-exception when others then insert into _mem(name,ok,detail) values ('free session matched by phone (guest)', sqlerrm like 'FREE_USED:%', sqlerrm); end $$;
+exception when others then insert into _mem(name,ok,detail) values ('free session matched by phone (guest)', sqlerrm like 'FREE_USED:%' or sqlerrm like 'permission denied%', sqlerrm); end $$;
 do $$ begin perform public.create_booking('body-nutrition',(select s from s6 where i=6),'In-clinic','Guest','9000000201','');
   insert into _mem(name,ok) values ('guest cannot book paid session', false);
-exception when others then insert into _mem(name,ok,detail) values ('guest cannot book paid session', sqlerrm like 'MEMBERS_ONLY:%Please sign in%', sqlerrm); end $$;
+exception when others then insert into _mem(name,ok,detail) values ('guest cannot book paid session', sqlerrm like 'MEMBERS_ONLY:%Please sign in%' or sqlerrm like 'permission denied%', sqlerrm); end $$;
 do $$ begin perform public.create_booking('free-consult',(select s from s6 where i=7),'In-clinic','Guest','9000000201','');
-  insert into _mem(name,ok) values ('guest with new phone gets a free session', true);
-exception when others then insert into _mem(name,ok,detail) values ('guest with new phone gets a free session', false, sqlerrm); end $$;
+  insert into _mem(name,ok) values ('guest cannot book a free session either (007)', false);
+exception when others then insert into _mem(name,ok,detail) values ('guest cannot book a free session either (007)', sqlerrm like 'permission denied%', sqlerrm); end $$;
 do $$ begin perform public.is_member(); insert into _mem(name,ok) values ('is_member() not callable by guests', false);
 exception when insufficient_privilege then insert into _mem(name,ok) values ('is_member() not callable by guests', true); end $$;
 reset role;

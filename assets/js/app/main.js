@@ -26,7 +26,8 @@ const ROUTES = {
   profile: account.profileEdit,
   plans: book.book, // Plans merged into Book: old links still work
 };
-const NEEDS_LOGIN = new Set(["bookings", "progress", "profile"]);
+// Booking needs a signed-in account (the database enforces this too, see migration 007)
+const NEEDS_LOGIN = new Set(["book", "plans", "bookings", "progress", "profile"]);
 const TABS = [
   ["home", "Home", "⌂"],
   ["services", "Services", "❀"],
@@ -155,11 +156,16 @@ async function start() {
   if (url.searchParams.get("reset") === "1") {
     history.replaceState(null, "", url.pathname + "#/reset");
   } else if (url.searchParams.has("code") || authErr) {
+    // Back from Google or an email link: return to where the person was going (e.g. a booking)
+    const nx = sessionStorage.getItem("triveni_next") || "";
+    sessionStorage.removeItem("triveni_next");
     history.replaceState(
       null,
       "",
       url.pathname +
-        (location.hash.startsWith("#/") ? location.hash : "#/home"),
+        (location.hash.startsWith("#/")
+          ? location.hash
+          : "#/" + (!authErr && /^[a-z]/.test(nx) ? nx : "home")),
     );
   }
   if (authErr)
