@@ -70,8 +70,8 @@ function sameSecret(a: string, b: string) {
 function serviceKey(): string {
   try {
     const m = JSON.parse(env("SUPABASE_SECRET_KEYS", "{}"));
-    const first = Object.values(m)[0];
-    if (typeof first === "string" && first) return first;
+    const k = m.default || Object.values(m)[0];
+    if (typeof k === "string" && k) return k;
   } catch { /* fall through */ }
   return env("SUPABASE_SERVICE_ROLE_KEY");
 }
@@ -113,9 +113,11 @@ async function loadBooking(id: string): Promise<Booking | null> {
   const url = `${env("SUPABASE_URL")}/rest/v1/bookings?id=eq.${encodeURIComponent(id)}` +
     `&select=*,service:services(duration_min),profile:profiles!bookings_user_id_fkey(email,full_name)`;
   const key = serviceKey();
-  const r = await fetch(url, {
-    headers: { apikey: key, Authorization: `Bearer ${key}`, Accept: "application/json" },
-  });
+  if (!key) throw new Error("no service key available to the function");
+  // New-style keys (sb_secret_...) go in the apikey header only; old JWT keys also need Authorization.
+  const headers: Record<string, string> = { apikey: key, Accept: "application/json" };
+  if (key.split(".").length === 3) headers.Authorization = `Bearer ${key}`;
+  const r = await fetch(url, { headers });
   if (!r.ok) throw new Error(`load booking: ${r.status} ${await r.text()}`);
   const rows = await r.json();
   return rows[0] || null;
